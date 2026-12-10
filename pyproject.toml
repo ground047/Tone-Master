@@ -1,0 +1,20 @@
+[project]
+name = "tonematch"
+version = "0.1.0"
+description = "Match a reference guitar tone from your own dry DI and export NAM + IR for the Valeton GP-180"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "soundfile", "pedalboard", "cma", "neural-amp-modeler"]
+
+[project.optional-dependencies]
+separate = ["demucs"]
+dev = ["pytest"]
+
+[project.scripts]
+tonematch = "tonematch.cli:main"
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["tonematch"]
